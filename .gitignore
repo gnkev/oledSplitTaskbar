@@ -1,0 +1,18 @@
+# Build output
+bin/
+obj/
+publish/
+
+# Visual Studio / Rider / VS Code
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+
+# Local Claude Code settings (contain machine-specific paths)
+.claude/
+
+# OS
+Thumbs.db
+Desktop.ini

@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>OledTaskbarFix</AssemblyName>
+    <RootNamespace>OledTaskbarFix</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <Platforms>x64</Platforms>
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>false</SelfContained>
+  </PropertyGroup>
+
+  <PropertyGroup Label="Version and metadata">
+    <!-- Pre-1.0 beta. AssemblyVersion/FileVersion become 0.5.0.0. -->
+    <Version>0.5.0-beta</Version>
+    <!-- Keep the displayed version clean (no "+<commit sha>" suffix). -->
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <Product>OledTaskbarFix</Product>
+    <Description>Per-monitor taskbar auto-hide for Windows 10/11.</Description>
+    <Authors>Kevin Guzman</Authors>
+    <Copyright>Copyright (c) 2026 Kevin Guzman</Copyright>
+  </PropertyGroup>
+
+</Project>
