@@ -110,21 +110,6 @@ public sealed class TrayApplication : ApplicationContext
 
         menu.Items.Add(new ToolStripSeparator());
 
-        var guard = new ToolStripMenuItem("Cursor-freeze guard (leave 1 px at bottom)")
-        {
-            Checked     = _settings.FullscreenGuardPixels > 0,
-            ToolTipText = "Stops maximized windows covering every pixel of an auto-hide monitor, " +
-                          "so Windows/the GPU driver don't treat them as full-screen apps.",
-        };
-        guard.Click += (_, _) =>
-        {
-            _settings.FullscreenGuardPixels = _settings.FullscreenGuardPixels > 0 ? 0 : 1;
-            _settings.Save();
-            Log.Info($"User set cursor-freeze guard to {_settings.FullscreenGuardPixels} px");
-            _controller.UpdateSettings(_settings);
-        };
-        menu.Items.Add(guard);
-
         var startup = new ToolStripMenuItem("Start with Windows") { Checked = StartupHelper.IsEnabled() };
         startup.Click += (_, _) => StartupHelper.SetEnabled(!StartupHelper.IsEnabled());
         menu.Items.Add(startup);

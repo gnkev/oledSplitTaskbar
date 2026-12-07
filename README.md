@@ -119,7 +119,7 @@ Settings are in `%AppData%\OledSplitTaskbar\settings.json`:
 | `TriggerZonePixels` | `2` | Edge strip that reveals the taskbar |
 | `HideDelayMs` | `400` | Delay before hiding after the cursor leaves |
 | `PollIntervalMs` | `40` | Cursor poll interval |
-| `FullscreenGuardPixels` | `1` | Pixels left uncovered at the taskbar edge of an auto-hide monitor (tray: "Cursor-freeze guard"). `0` lets maximized windows cover the whole monitor; see Known limitations. |
+| `FullscreenGuardPixels` | `1` | Pixels left uncovered at the taskbar edge of an auto-hide monitor (the cursor-freeze guard), 1–10. Always on; see Known limitations. |
 | `RestoreAutoHideOnExit` | `true` | Put the original global auto-hide setting back on exit. Set `false` to keep it off. |
 
 A v1 settings file (monitors saved by screen rect) is converted automatically on first launch.
@@ -193,11 +193,10 @@ Output: `bin\Release\net8.0-windows\win-x64\publish\OledSplitTaskbar.exe`.
   the full monitor, a maximized window covers every pixel. Once it's the foreground window, Windows and the
   GPU driver can treat it as a full-screen app (independent flip / overlay planes, VRR), which on some
   drivers freezes the drawn cursor while input keeps working. It wasn't seen on the integrated-GPU 100 Hz monitor.
-  The "Cursor-freeze guard" (default on) stops the work area 1 px short of the edge, so no maximized window
+  The cursor-freeze guard (always on) stops the work area 1 px short of the edge, so no maximized window
   covers the whole monitor. **Confirmed by A/B test:** the cursor freezes with the guard off and not with it on.
   The exact mechanism is unconfirmed: a DXGI `GetFrameStatisticsMedia` probe reported "composed" in every case,
   including a borderless full-screen positive control, so it couldn't show the mode switch.
-  Keep the guard on unless your setup doesn't need it.
 - **Elevated (admin) windows** can't be moved by a non-elevated app (UIPI). If one is maximized when the
   work area changes, it keeps its old size until you re-maximize it.
 - **Maximized windows are re-fitted by geometry.** Windows whose edges were more than 32 px from the old

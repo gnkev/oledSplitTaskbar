@@ -42,6 +42,7 @@ public sealed class AppSettings
     /// With 0, a maximized window covers every pixel of the monitor, so Windows / the GPU
     /// driver may treat it as a full-screen app (independent flip, VRR), which can visually
     /// freeze the cursor on some systems. 1 avoids that at the cost of a 1 px desktop row.
+    /// Always at least 1: the guard can't be turned off (0 from older versions is raised to 1).
     /// </summary>
     public int FullscreenGuardPixels { get; set; } = 1;
 
@@ -90,7 +91,7 @@ public sealed class AppSettings
         s.HideDelayMs       = Math.Clamp(s.HideDelayMs, 0, 10_000);
         s.TriggerZonePixels = Math.Clamp(s.TriggerZonePixels, 1, 50);
         s.PollIntervalMs    = Math.Clamp(s.PollIntervalMs, 15, 250);
-        s.FullscreenGuardPixels = Math.Clamp(s.FullscreenGuardPixels, 0, 10);
+        s.FullscreenGuardPixels = Math.Clamp(s.FullscreenGuardPixels, 1, 10);
         s.MigrateLegacy();
         return s;
     }
