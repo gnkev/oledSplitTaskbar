@@ -1,6 +1,6 @@
 using Microsoft.Win32;
 
-namespace OledTaskbarFix.Core;
+namespace OledSplitTaskbar.Core;
 
 /// <summary>
 /// Manages the "Start with Windows" registry entry under HKCU\...\Run.
@@ -8,7 +8,7 @@ namespace OledTaskbarFix.Core;
 internal static class StartupHelper
 {
     private const string RunKeyPath = @"SOFTWARE\Microsoft\Windows\CurrentVersion\Run";
-    private const string ValueName  = "OledTaskbarFix";
+    private const string ValueName  = "OledSplitTaskbar";
 
     public static bool IsEnabled()
     {

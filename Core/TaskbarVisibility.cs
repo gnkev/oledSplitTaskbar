@@ -1,7 +1,7 @@
 using System.Runtime.InteropServices;
-using static OledTaskbarFix.Core.NativeMethods;
+using static OledSplitTaskbar.Core.NativeMethods;
 
-namespace OledTaskbarFix.Core;
+namespace OledSplitTaskbar.Core;
 
 /// <summary>
 /// Hides / reveals a taskbar by making it fully transparent (layered, alpha 0) instead of

@@ -1,6 +1,6 @@
-using OledTaskbarFix.Core;
+using OledSplitTaskbar.Core;
 
-namespace OledTaskbarFix;
+namespace OledSplitTaskbar;
 
 internal static class Program
 {
@@ -11,6 +11,9 @@ internal static class Program
             .FirstOrDefault() as System.Reflection.AssemblyInformationalVersionAttribute)?.InformationalVersion
         ?? "unknown";
 
+    /// <summary>Bump when DISCLAIMER.md changes materially, so users are asked again.</summary>
+    private const int DisclaimerVersion = 1;
+
     private static TaskbarController? _controller;
 
     // Kept in a static field so the GC can't collect the delegate while Windows holds it.
@@ -19,24 +22,57 @@ internal static class Program
     [STAThread]
     static void Main()
     {
-        using var mutex = new Mutex(true, "OledTaskbarFix_SingleInstance_v1", out bool isNewInstance);
+        using var mutex = new Mutex(true, "OledSplitTaskbar_SingleInstance_v1", out bool isNewInstance);
         if (!isNewInstance)
         {
             MessageBox.Show(
-                "OledTaskbarFix is already running.\nLook for its icon in the system tray.",
-                "OledTaskbarFix", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                "OledSplitTaskbar is already running.\nLook for its icon in the system tray.",
+                "OledSplitTaskbar", MessageBoxButtons.OK, MessageBoxIcon.Information);
             return;
         }
 
         ApplicationConfiguration.Initialize();
-        Log.Info($"──── Starting OledTaskbarFix {Version} on {Environment.OSVersion} ────");
-        Log.Info($"Build: {BuildStamp()}");
 
-        // 1. A previous run that didn't exit cleanly (killed, crashed, power loss) left a
+        // 0. Pre-rename builds ("OledTaskbarFix") would fight over the same taskbars.
+        if (LegacyMigration.IsOldVersionRunning())
+        {
+            MessageBox.Show(
+                "An older version of this app (OledTaskbarFix) is still running.\n\n" +
+                "Exit it from its tray icon first, then start OledSplitTaskbar again.",
+                "OledSplitTaskbar", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return;
+        }
+        LegacyMigration.MigrateDataFolder();   // before anything writes to the new folder
+
+        Log.Info($"──── Starting OledSplitTaskbar {Version} on {Environment.OSVersion} ────");
+        Log.Info($"Build: {BuildStamp()}");
+        LegacyMigration.MigrateStartupEntry();
+
+        var settings = AppSettings.Load();
+        var stale    = RecoveryState.TryLoad();
+
+        // 1. Nothing is changed on the system until the disclaimer has been accepted once.
+        if (settings.AcceptedDisclaimerVersion < DisclaimerVersion)
+        {
+            if (!AskToAcceptDisclaimer())
+            {
+                Log.Info("Disclaimer declined; exiting without changing anything");
+                if (stale is not null)
+                {
+                    stale.RestoreSystem();     // undo a previous unclean exit, fully
+                    RecoveryState.Delete();
+                }
+                return;
+            }
+            settings.AcceptedDisclaimerVersion = DisclaimerVersion;
+            settings.Save();
+            Log.Info($"Disclaimer v{DisclaimerVersion} accepted");
+        }
+
+        // 2. A previous run that didn't exit cleanly (killed, crashed, power loss) left a
         //    recovery file. Undo what it did first, and keep ITS idea of the user's original
         //    auto-hide setting (the current one is the value we forced).
         int originalTaskbarState;
-        var stale = RecoveryState.TryLoad();
         if (stale is not null)
         {
             Log.Warn("Previous run did not exit cleanly; restoring taskbars and work areas");
@@ -49,9 +85,7 @@ internal static class Program
             originalTaskbarState = GlobalAutoHide.GetState();
         }
 
-        var settings = AppSettings.Load();
-
-        // 2. Write the recovery file BEFORE changing anything.
+        // 3. Write the recovery file BEFORE changing anything.
         var recovery = new RecoveryState
         {
             OriginalTaskbarState = originalTaskbarState,
@@ -64,7 +98,7 @@ internal static class Program
 
         _controller = new TaskbarController(settings, recovery);
 
-        // 3. Restore on every way out we can catch.
+        // 4. Restore on every way out we can catch.
         Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
         Application.ThreadException += (_, e) =>
         {
@@ -94,13 +128,30 @@ internal static class Program
         Log.Info("Exited cleanly");
     }
 
+    /// <summary>One-time, explicit acceptance of the beta / no-warranty terms (OK = accept).</summary>
+    private static bool AskToAcceptDisclaimer()
+    {
+        var answer = MessageBox.Show(
+            $"OledSplitTaskbar {Version} is BETA software.\n\n" +
+            "While running, it changes system-wide taskbar and desktop settings (it puts them back " +
+            "when it exits), including making taskbars transparent and resizing maximized windows.\n\n" +
+            "It is provided \"AS IS\", WITHOUT WARRANTY OF ANY KIND. To the maximum extent permitted " +
+            "by law, the author and contributors are not liable for any damage or loss arising from " +
+            "its use, including display burn-in, data loss or system instability. You use it at your " +
+            "own risk. Full terms: DISCLAIMER.md and LICENSE.\n\n" +
+            "Click OK to accept these terms and continue, or Cancel to exit.",
+            "OledSplitTaskbar: disclaimer",
+            MessageBoxButtons.OKCancel, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2);
+        return answer == DialogResult.OK;
+    }
+
     /// <summary>Which binary is running (path + compile time), so logs from stale builds are obvious.</summary>
     private static string BuildStamp()
     {
         try
         {
             // Normal build: the dll holds the code. Single-file publish: only the exe exists.
-            string file = Path.Combine(AppContext.BaseDirectory, "OledTaskbarFix.dll");
+            string file = Path.Combine(AppContext.BaseDirectory, "OledSplitTaskbar.dll");
             if (!File.Exists(file)) file = Environment.ProcessPath ?? "";
             return $"{Environment.ProcessPath} (compiled {File.GetLastWriteTime(file):yyyy-MM-dd HH:mm:ss})";
         }

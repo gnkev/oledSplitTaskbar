@@ -1,6 +1,6 @@
 using System.Runtime.InteropServices;
 
-namespace OledTaskbarFix.Core;
+namespace OledSplitTaskbar.Core;
 
 // ──────────────────────────────────────────────────────────────────────────────
 // Public Win32 value types used by the public API surface (MonitorInfo, etc.)

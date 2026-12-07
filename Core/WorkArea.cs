@@ -1,7 +1,7 @@
 using System.Runtime.InteropServices;
-using static OledTaskbarFix.Core.NativeMethods;
+using static OledSplitTaskbar.Core.NativeMethods;
 
-namespace OledTaskbarFix.Core;
+namespace OledSplitTaskbar.Core;
 
 /// <summary>
 /// Changes a monitor's work area WITHOUT broadcasting WM_SETTINGCHANGE, then re-fits the

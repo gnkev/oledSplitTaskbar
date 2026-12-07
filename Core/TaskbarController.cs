@@ -1,7 +1,7 @@
 using System.Diagnostics;
-using static OledTaskbarFix.Core.NativeMethods;
+using static OledSplitTaskbar.Core.NativeMethods;
 
-namespace OledTaskbarFix.Core;
+namespace OledSplitTaskbar.Core;
 
 internal enum BarMode
 {

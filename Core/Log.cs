@@ -1,13 +1,13 @@
-namespace OledTaskbarFix.Core;
+namespace OledSplitTaskbar.Core;
 
 /// <summary>
-/// Tiny append-only log at %AppData%\OledTaskbarFix\log.txt (rotated at ~1 MB).
+/// Tiny append-only log at %AppData%\OledSplitTaskbar\log.txt (rotated at ~1 MB).
 /// Meant for diagnosing what Explorer does to the taskbar / work area while testing.
 /// </summary>
 internal static class Log
 {
     public static readonly string Dir = Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "OledTaskbarFix");
+        Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "OledSplitTaskbar");
 
     public static readonly string FilePath = Path.Combine(Dir, "log.txt");
 

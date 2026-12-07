@@ -1,7 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace OledTaskbarFix.Core;
+namespace OledSplitTaskbar.Core;
 
 /// <summary>Legacy (v1) monitor identifier: the monitor's screen rect. Only read for migration.</summary>
 public sealed class MonitorIdentifier
@@ -14,7 +14,7 @@ public sealed class MonitorIdentifier
     public bool Matches(WinRect r) => Left == r.Left && Top == r.Top && Right == r.Right && Bottom == r.Bottom;
 }
 
-/// <summary>Persisted user preferences: %AppData%\OledTaskbarFix\settings.json.</summary>
+/// <summary>Persisted user preferences: %AppData%\OledSplitTaskbar\settings.json.</summary>
 public sealed class AppSettings
 {
     private static readonly string SettingsPath = Path.Combine(Log.Dir, "settings.json");
@@ -55,6 +55,9 @@ public sealed class AppSettings
     public bool RestoreAutoHideOnExit { get; set; } = true;
 
     public bool FirstRun { get; set; } = true;
+
+    /// <summary>Version of the disclaimer the user accepted (0 = never). See Program.DisclaimerVersion.</summary>
+    public int AcceptedDisclaimerVersion { get; set; }
 
     /// <summary>v1 setting, migrated to <see cref="SelectedMonitorIds"/> on first load.</summary>
     public List<MonitorIdentifier>? AutoHideMonitors { get; set; }

@@ -1,7 +1,7 @@
 using System.Runtime.InteropServices;
-using static OledTaskbarFix.Core.NativeMethods;
+using static OledSplitTaskbar.Core.NativeMethods;
 
-namespace OledTaskbarFix.Core;
+namespace OledSplitTaskbar.Core;
 
 /// <summary>One connected display, in physical (per-monitor-DPI-aware) pixels.</summary>
 public sealed class DisplayMonitor

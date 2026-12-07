@@ -1,7 +1,7 @@
 using System.Text.Json;
-using static OledTaskbarFix.Core.NativeMethods;
+using static OledSplitTaskbar.Core.NativeMethods;
 
-namespace OledTaskbarFix.Core;
+namespace OledSplitTaskbar.Core;
 
 public sealed class MonitorWorkArea
 {

@@ -1,8 +1,8 @@
 using System.Diagnostics;
 using System.Reflection;
-using OledTaskbarFix.Core;
+using OledSplitTaskbar.Core;
 
-namespace OledTaskbarFix;
+namespace OledSplitTaskbar;
 
 /// <summary>
 /// System-tray-only application (no main window).
@@ -30,7 +30,7 @@ public sealed class TrayApplication : ApplicationContext
         _tray = new NotifyIcon
         {
             Icon             = _icon,
-            Text             = $"OledTaskbarFix {Program.Version}",
+            Text             = $"OledSplitTaskbar {Program.Version}",
             Visible          = true,
             ContextMenuStrip = BuildMenu(),
         };
@@ -49,7 +49,7 @@ public sealed class TrayApplication : ApplicationContext
         {
             _settings.FirstRun = false;
             _settings.Save();
-            _tray.ShowBalloonTip(6000, "OledTaskbarFix is running",
+            _tray.ShowBalloonTip(6000, "OledSplitTaskbar is running",
                 "Click the tray icon and check the monitor(s) whose taskbar should auto-hide (e.g. your OLED).",
                 ToolTipIcon.Info);
         }
@@ -147,7 +147,7 @@ public sealed class TrayApplication : ApplicationContext
         exit.Click += (_, _) => ExitCleanly();
         menu.Items.Add(exit);
 
-        menu.Items.Add(new ToolStripMenuItem($"OledTaskbarFix {Program.Version}")
+        menu.Items.Add(new ToolStripMenuItem($"OledSplitTaskbar {Program.Version}")
         {
             Enabled   = false,
             ForeColor = SystemColors.GrayText,

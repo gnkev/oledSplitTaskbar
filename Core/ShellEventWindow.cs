@@ -1,7 +1,7 @@
 using System.Runtime.InteropServices;
-using static OledTaskbarFix.Core.NativeMethods;
+using static OledSplitTaskbar.Core.NativeMethods;
 
-namespace OledTaskbarFix.Core;
+namespace OledSplitTaskbar.Core;
 
 /// <summary>
 /// Hidden TOP-LEVEL window that receives the system broadcasts we care about.
@@ -28,7 +28,7 @@ internal sealed class ShellEventWindow : NativeWindow, IDisposable
 
         CreateHandle(new CreateParams
         {
-            Caption = "OledTaskbarFix.ShellEvents",
+            Caption = "OledSplitTaskbar.ShellEvents",
             ExStyle = WS_EX_TOOLWINDOW,   // never appears in Alt+Tab
             Style   = 0,                  // not WS_VISIBLE, not WS_CHILD → hidden top-level
         });

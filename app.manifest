@@ -3,10 +3,10 @@
 
   <assemblyIdentity
     version="0.5.0.0"
-    name="OledTaskbarFix"
+    name="OledSplitTaskbar"
     type="win32" />
 
-  <description>OLED Taskbar Fix - Per-monitor taskbar auto-hide</description>
+  <description>OledSplitTaskbar - Per-monitor taskbar auto-hide</description>
 
   <!-- Windows 10 and 11 compatibility -->
   <compatibility xmlns="urn:schemas-microsoft-com:compatibility.v1">

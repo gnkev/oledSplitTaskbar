@@ -1,4 +1,4 @@
-# OledTaskbarFix
+# OledSplitTaskbar
 
 Per-monitor taskbar auto-hide for Windows 10 and 11. Hide the taskbar on the monitors
 you pick (e.g. an OLED, to avoid burn-in) while every other monitor keeps a normal,
@@ -8,6 +8,21 @@ always-visible taskbar that maximized windows never slide under.
 > it hasn't been tested widely (Windows 10, other GPUs, other taskbar layouts). It changes
 > system-wide taskbar and desktop settings while it runs; see
 > [What it changes on your system](#what-it-changes-on-your-system) before using it.
+>
+> **Use at your own risk.** The software is provided "as is", without warranty, and the author
+> accepts no liability for its use. Read the [DISCLAIMER](DISCLAIMER.md) before using it.
+
+## Install
+
+1. Install the [.NET 8 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/8.0)
+   if you don't have it.
+2. Download `OledSplitTaskbar-<version>-win-x64.zip` from the repository's **Releases** page, check
+   its SHA-256 against the release notes, and extract it anywhere.
+3. Run `OledSplitTaskbar.exe`. The binary isn't code-signed, so SmartScreen may warn you the first time.
+   On first launch you're asked to accept the disclaimer; nothing on your system is changed until you do.
+
+**Upgrading from `OledTaskbarFix`** (the pre-0.5 name): exit the old version first. Your settings
+in `%AppData%\OledTaskbarFix` and a "Start with Windows" entry are migrated automatically on first launch.
 
 ## How it works
 
@@ -43,7 +58,7 @@ the taskbar on monitors where it's visible). So the app does it differently:
    - Every tick, the hidden state and the expanded work area are verified. If something made the
      taskbar opaque or reset the work area, the app re-applies, rate-limited with back-off.
 6. **Clean exit.**
-   - Before changing anything, the app writes `%AppData%\OledTaskbarFix\recovery.json` with the
+   - Before changing anything, the app writes `%AppData%\OledSplitTaskbar\recovery.json` with the
      original auto-hide state, each monitor's taskbar-visible work area, and the original window style
      of each taskbar it makes transparent.
    - It restores from that on Exit, unhandled exceptions, process exit, logoff/shutdown and console Ctrl+C.
@@ -81,7 +96,7 @@ area while its taskbar is visible (left over from global auto-hide or a crash), 
 
 ## Usage
 
-Run `OledTaskbarFix.exe`; it lives in the system tray. Click the icon:
+Run `OledSplitTaskbar.exe`; it lives in the system tray. Click the icon:
 
 - **Monitor list.** Shows friendly name, resolution and primary. Checked = taskbar auto-hides on that monitor.
   Selections are stored by stable ID, so reconnecting or rearranging monitors keeps them.
@@ -91,7 +106,7 @@ Run `OledTaskbarFix.exe`; it lives in the system tray. Click the icon:
   reason), every time something reset the work area or the taskbar's transparency, and every restore. Look here first when something misbehaves.
 - **Exit.** Restores everything.
 
-Settings are in `%AppData%\OledTaskbarFix\settings.json`:
+Settings are in `%AppData%\OledSplitTaskbar\settings.json`:
 
 | Setting | Default | Meaning |
 |---|---|---|
@@ -114,7 +129,7 @@ While running, the app changes these system-wide settings. It puts all of them b
 | Taskbar windows on selected monitors | Made layered + transparent (`WS_EX_LAYERED`, alpha 0) | Original window style restored |
 | Work area of selected monitors | Expanded to (almost) the full monitor | Taskbar-visible work area restored |
 | Maximized windows on selected monitors | Resized to the new work area | Resized back |
-| `HKCU\…\CurrentVersion\Run\OledTaskbarFix` | Only if you enable "Start with Windows" | Left as you set it |
+| `HKCU\…\CurrentVersion\Run\OledSplitTaskbar` | Only if you enable "Start with Windows" | Left as you set it |
 
 No administrator rights are needed; nothing is installed and no system files are modified.
 
@@ -129,7 +144,7 @@ stay transparent and global auto-hide can stay off. The app keeps `recovery.json
    That recreates the taskbars from scratch. Then re-check *Settings → Personalization → Taskbar →
    Taskbar behaviors → Automatically hide the taskbar*.
 3. To remove the app completely: exit it, turn off "Start with Windows" (or delete the `Run` value
-   above), and delete `%AppData%\OledTaskbarFix`.
+   above), and delete `%AppData%\OledSplitTaskbar`.
 
 ## Build
 
@@ -139,11 +154,14 @@ Requires the .NET 8 SDK.
 dotnet build -c Release
 ```
 
-Output: `bin\Release\net8.0-windows\OledTaskbarFix.exe`. For a single-file exe (needs the .NET 8 Desktop Runtime installed):
+Output: `bin\Release\net8.0-windows\OledSplitTaskbar.exe`. For the single-file exe used in releases
+(needs the .NET 8 Desktop Runtime installed):
 
 ```
 dotnet publish -c Release -r win-x64
 ```
+
+Output: `bin\Release\net8.0-windows\win-x64\publish\OledSplitTaskbar.exe`.
 
 ## Manual test checklist
 
@@ -211,7 +229,7 @@ dotnet publish -c Release -r win-x64
 ## Privacy
 
 The app makes **no network connections** and collects no telemetry. Everything it writes stays in
-`%AppData%\OledTaskbarFix` on your PC:
+`%AppData%\OledSplitTaskbar` on your PC:
 
 - `settings.json`: your monitor selections (monitor device paths and friendly names) and options.
 - `recovery.json`: the original state to restore. It only exists while the app is running or after an unclean exit.
@@ -226,11 +244,15 @@ Released under the [MIT License](LICENSE).
 
 ## Disclaimer
 
-This software is provided **"as is", without warranty of any kind**; see the [LICENSE](LICENSE) for
-the full terms. It is beta software that changes system-wide taskbar and desktop settings. You use it
-at your own risk.
+**Beta software, provided "AS IS", without warranty of any kind. Use at your own risk.** To the maximum
+extent permitted by law, the author and contributors are not liable for any damage or loss arising from
+its use, including display burn-in, data loss or system instability. It does not guarantee protection
+against burn-in.
+
+The full terms are in **[DISCLAIMER.md](DISCLAIMER.md)**, which adds to the [MIT License](LICENSE).
+The app asks you to accept them on first launch.
 
 This is an independent project. It is not affiliated with, endorsed by, or sponsored by Microsoft
-Corporation, AMD or any monitor manufacturer. Microsoft and Windows are trademarks of the Microsoft group
+Corporation, AMD or any display manufacturer. Microsoft and Windows are trademarks of the Microsoft group
 of companies. Other product names are used only to describe compatibility and belong to their
 respective owners.

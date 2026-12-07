@@ -1,7 +1,7 @@
 using System.Runtime.InteropServices;
-using static OledTaskbarFix.Core.NativeMethods;
+using static OledSplitTaskbar.Core.NativeMethods;
 
-namespace OledTaskbarFix.Core;
+namespace OledSplitTaskbar.Core;
 
 /// <summary>
 /// Reads / writes Windows' global taskbar auto-hide flag (the "Automatically hide the

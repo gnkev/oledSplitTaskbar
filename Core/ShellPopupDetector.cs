@@ -1,7 +1,7 @@
 using System.Diagnostics;
-using static OledTaskbarFix.Core.NativeMethods;
+using static OledSplitTaskbar.Core.NativeMethods;
 
-namespace OledTaskbarFix.Core;
+namespace OledSplitTaskbar.Core;
 
 /// <summary>
 /// Answers "is the Start menu, search, a jump list, a thumbnail preview, the tray overflow
