@@ -1,8 +1,13 @@
 # OledSplitTaskbar
 
-Per-monitor taskbar auto-hide for Windows 10 and 11. Hide the taskbar on the monitors
-you pick (e.g. an OLED, to avoid burn-in) while every other monitor keeps a normal,
-always-visible taskbar that maximized windows never slide under.
+Per-monitor taskbar auto-hide for Windows 10 and 11.
+
+**Its main purpose is to hide the taskbar only on the monitors you choose, instead of
+using Windows' system-wide "Automatically hide the taskbar" setting.** Windows can only auto-hide
+the taskbar on every monitor at once. OledSplitTaskbar hides it on the monitors you pick (e.g. an
+OLED, to avoid burn-in) while every other monitor keeps a normal, always-visible taskbar that
+maximized windows never slide under. It replaces the Windows setting rather than adding to it:
+the setting is turned off while the app runs and restored when it exits.
 
 > **Status: beta (v0.5.0-beta).** Works day-to-day on the author's Windows 11 setup, but
 > it hasn't been tested widely (Windows 10, other GPUs, other taskbar layouts). It changes
