@@ -10,9 +10,6 @@ publish/
 *.user
 *.suo
 
-# Local Claude Code settings (contain machine-specific paths)
-.claude/
-
 # OS
 Thumbs.db
 Desktop.ini
